@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ── MeshLink Dark Theme ── */
+@theme {
+  --color-ml-bg-primary: #0a0e17;
+  --color-ml-bg-secondary: #111827;
+  --color-ml-bg-tertiary: #1a2234;
+  --color-ml-bg-hover: #1e293b;
+  --color-ml-bg-active: #253047;
+
+  --color-ml-border: #1e293b;
+  --color-ml-border-bright: #334155;
+
+  --color-ml-text-primary: #e2e8f0;
+  --color-ml-text-secondary: #94a3b8;
+  --color-ml-text-dim: #64748b;
+
+  --color-ml-accent: #22d3ee;
+  --color-ml-green: #34d399;
+  --color-ml-amber: #fbbf24;
+  --color-ml-red: #f87171;
+  --color-ml-purple: #a78bfa;
+
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Base ── */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ml-border-bright) transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  /* Drag region for custom titlebar */
+  .drag-region {
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+}
+
+/* ── Custom scrollbar for WebKit (Electron) ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ml-border-bright);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ml-text-dim);
+}

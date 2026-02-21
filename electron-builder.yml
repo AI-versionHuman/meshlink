@@ -1,0 +1,29 @@
+appId: com.aivhuman.meshlink
+productName: MeshLink
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - "!out/renderer/src/**"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: MeshLink-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: MeshLink
+  uninstallDisplayName: MeshLink
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+publish:
+  provider: github
+  owner: AIvHuman
+  repo: meshlink
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/

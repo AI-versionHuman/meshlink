@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+*.exe
+*.msi
+*.nsis
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
